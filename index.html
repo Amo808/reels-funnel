@@ -618,8 +618,9 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
     <a href="#short"><b>01</b>Коротко</a>
     <a href="#price"><b>02</b>План, срок и сумма</a>
     <a href="#rules"><b>03</b>Отбор и проверки</a>
-    <a href="#demo"><b>04</b>Демо</a>
-    <a href="#need"><b>05</b>Что нужно, бан, сдача</a>
+    <a href="#roles"><b>04</b>Кто что делает</a>
+    <a href="#demo"><b>05</b>Демо</a>
+    <a href="#need"><b>06</b>Что нужно, бан, сдача</a>
     <a href="#links"><b>+</b>Ссылки</a>
   </nav>
 </div></header>
@@ -638,7 +639,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
 <section id="price"><div class="wrap">
   <div class="sh"><span class="sn">02</span><h2>План, срок и сумма</h2><p>Вы пишете, что это тестовое, а не подряд, и смотрите, уложился ли я в свою оценку. Поэтому считаю от часов минимальной рабочей версии и своей ставки, а срок называю с запасом.</p></div>
-  <p class="note">Инструменты: Python, Postgres, Docker на одном сервере. Данные Reels через Apify, разбор видео и сценарии в Gemini, оживление фото Kling 4.0 через fal, голос Асира и музыка ElevenLabs, лицо Асира HeyGen, сценарий и сборку ролика делает агент Claude Code со скиллами (правила бренда, монтажный лист, титры), монтаж ffmpeg, титры HyperFrames, публикация через официальный API Instagram (Upload-Post или Zernio). Код пишу в Claude Code, журнал сессий и промпты сдаю вместе с кодом.</p>
+  <p class="note">Инструменты: Python, Postgres, Docker на одном сервере. Данные Reels через Apify, разбор видео в Gemini через rea-video, оживление фото Kling 4.0 через fal, голос Асира и музыка ElevenLabs, лицо Асира HeyGen, сценарий и сборку ролика делает агент Claude Code со скиллами (правила бренда, монтажный лист, титры), монтаж ffmpeg, титры HyperFrames, публикация через официальный API Instagram (Upload-Post или Zernio). Код пишу в Claude Code, журнал сессий и промпты сдаю вместе с кодом.</p>
 
   <div class="sheet-w"><table class="sheet">
     <thead><tr><th>Шаг</th><th>Полная версия</th><th>Урезанная</th></tr></thead>
@@ -689,13 +690,30 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   </div>
 </div></section>
 
-<section id="demo"><div class="wrap">
-  <div class="sh"><span class="sn">04</span><h2>Демо: одна идея от поиска до публикации</h2><p>Макет на выдуманных данных, но шаги те же, что в системе. Переключайте шаг воронки и варианты: порог залёта, способ показать Асира, звук в ролике. Плохие пути тоже есть: накрутка, дорисованный бассейн, чужой трек.</p></div>
+<section id="roles"><div class="wrap">
+  <div class="sh"><span class="sn">04</span><h2>Кто что делает</h2></div>
+  <div class="sheet-w"><table class="sheet">
+    <thead><tr><th>Роль</th><th>Кто</th><th>Что делает</th></tr></thead>
+    <tbody>
+      <tr><td>Оркестратор</td><td>Python: очередь и статусы роликов</td><td>Запускает шаги по расписанию, передаёт результат дальше, повторяет упавшее, держит лимиты</td></tr>
+      <tr><td>Разведчик</td><td>агент</td><td>Подбирает аккаунты по теме, раз в неделю обновляет список</td></tr>
+      <tr><td>Аналитик</td><td>Gemini через rea-video</td><td>Разбирает залетевший ролик в монтажный лист: хук, шоты, текст, звук</td></tr>
+      <tr><td>Исполнитель</td><td>агент Claude Code со скиллами</td><td>Пишет сценарий, собирает ролик, сам прогоняет его через тот же разбор и сверяет с монтажным листом образца</td></tr>
+      <tr><td>Проверяющий</td><td>отдельный агент, другая модель, чистый контекст</td><td>Смотрит готовое видео целиком и ставит оценку. Может отклонить, тогда исполнитель пересобирает. После 2 отказов ролик уходит человеку</td></tr>
+      <tr><td>Монитор</td><td>код и агент</td><td>Код следит за охватом, предупреждениями и сбоями и пишет в телеграм. Агент раз в неделю читает статистику и предлагает правки в скиллы, человек подтверждает</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>Почему оркестратор это код, а не агент.</b> Порядок шагов всегда один: нашёл, разобрал, собрал, проверил, выложил. Агенту тут решать нечего, он добавит только стоимость и случайность. Агенты стоят там, где нужно суждение: подбор, сборка, проверка, выводы по статистике.</p>
+  <p class="note"><b>Почему проверяющий отдельный.</b> Исполнитель склонен пропускать свой ролик. Поэтому у проверяющего другая модель, свой контекст без истории сборки и право вето.</p>
+</div></section>
+
+<section id="demo" class="band"><div class="wrap">
+  <div class="sh"><span class="sn">05</span><h2>Демо: одна идея от поиска до публикации</h2><p>Макет на выдуманных данных, но шаги те же, что в системе. Переключайте шаг воронки и варианты: порог залёта, способ показать Асира, звук в ролике. Плохие пути тоже есть: накрутка, дорисованный бассейн, чужой трек.</p></div>
   <iframe id="demoFrame" title="Демо воронки Reels" style="width:100%;border:0;display:block;min-height:640px;border-radius:12px" loading="lazy"></iframe>
 </div></section>
 
-<section id="need" class="band"><div class="wrap">
-  <div class="sh"><span class="sn">05</span><h2>Что нужно от вас</h2></div>
+<section id="need"><div class="wrap">
+  <div class="sh"><span class="sn">06</span><h2>Что нужно от вас</h2></div>
   <div class="card"><ul class="li">
     <li><b>Тестовый аккаунт Instagram.</b> Профессиональный, с заполненным профилем и двухфакторной защитой. Владелец сам входит через окно Instagram, пароль мне не нужен</li>
     <li><b>Записи Асира.</b> Видео 2-3 минуты в камеру при хорошем свете и 10-30 минут чистого голоса без музыки. На каком языке он говорит в роликах</li>
@@ -737,7 +755,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   <p class="note">Если вам удобнее на n8n, сделаю на n8n за тот же срок. Рекомендую код: его проще проверять тестами и развивать дальше с AI-агентами.</p>
 </div></section>
 
-<section id="links"><div class="wrap">
+<section id="links" class="band"><div class="wrap">
   <div class="sh"><span class="sn">+</span><h2>Ссылки из поиска</h2><p>Цифры и цены проверены 2 декабря 2026. Полный ресерч: <a href="https://amo808.github.io/reels-research/">amo808.github.io/reels-research</a></p></div>
   <ul class="li">
     <li><a href="https://developers.facebook.com/docs/instagram-platform/content-publishing" target="_blank" rel="noopener">Instagram Platform: публикация через API</a></li>
