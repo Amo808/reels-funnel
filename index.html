@@ -639,7 +639,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
 <section id="price"><div class="wrap">
   <div class="sh"><span class="sn">02</span><h2>План, срок и сумма</h2><p>Вы пишете, что это тестовое, а не подряд, и смотрите, уложился ли я в свою оценку. Поэтому считаю от часов минимальной рабочей версии и своей ставки, а срок называю с запасом.</p></div>
-  <p class="note">Инструменты: Python, Postgres, Docker на одном сервере. Данные Reels через Apify, разбор видео в Gemini через rea-video, оживление фото Kling 4.0 через fal, голос Асира и музыка ElevenLabs, лицо Асира HeyGen, сценарий и сборку ролика делает агент Claude Code со скиллами (правила бренда, монтажный лист, титры), монтаж ffmpeg, титры HyperFrames, публикация через официальный API Instagram (Upload-Post или Zernio). Код пишу в Claude Code, журнал сессий и промпты сдаю вместе с кодом.</p>
+  <p class="note">Инструменты: Python, Postgres, Docker на одном сервере. Данные Reels через HikerAPI, разбор видео в Gemini через rea-video: дешёвая Flash-Lite на все ролики, сильная Hydrogen на главные. Оживление фото MiniMax H3 через fal, номера и дорожка параллаксом без генерации, Kling 4.0 для сравнения на 5 фото. Голос Асира ElevenLabs, лицо Асира липсинком его настоящего видео в HeyGen, музыка Pixabay Music с коммерческой лицензией. Сценарий и сборку ролика делает агент Claude Code со скиллами (Sonnet 5.5, мелкие задачи Haiku 5.5), монтаж ffmpeg, титры HyperFrames. Публикация через официальный API Instagram (Zernio или Upload-Post). Код пишу в Claude Code, журнал сессий и промпты сдаю вместе с кодом.</p>
 
   <div class="sheet-w"><table class="sheet">
     <thead><tr><th>Шаг</th><th>Полная версия</th><th>Урезанная</th></tr></thead>
@@ -662,22 +662,23 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
     <div><b>Урезанная · 38 000 ₽</b><p>Асир одним способом без сравнения, страница результатов простой таблицей, подбор аккаунтов без недельного обновления. Всё обязательное из задания остаётся.</p></div>
   </div>
   <p class="note"><b>Почему сборку делает агент, а не обычный код.</b> Код повторяет только те приёмы, под которые я заранее написал шаблон. Если залетел ролик с новым приёмом, например сплит-экран или текст по буквам, код его не соберёт, а агент напишет новую сцену под этот ролик. Правила, как должен выглядеть ролик, лежат у агента в скиллах, их можно менять без программиста. После статистики агент сам дописывает туда, что сработало, а что нет. Поиск, проверки и публикация остаются обычным кодом: там нужна одинаковость, а не творчество.</p>
-  <h3 class="h3">Платные сервисы на месяц теста · около $165</h3>
+  <h3 class="h3">Платные сервисы на месяц теста · около $50</h3>
   <div class="sheet-w"><table class="sheet">
     <thead><tr><th>Сервис</th><th>Зачем</th><th>На тест</th></tr></thead>
     <tbody>
-      <tr><td>Apify</td><td>Сбор аккаунтов и роликов, оплата за результат</td><td class="mono">около $30</td></tr>
-      <tr><td>Google AI Studio, Gemini</td><td>Разбор видео целиком со звуком, сценарии</td><td class="mono">около $15</td></tr>
-      <tr><td>fal, Kling 4.0</td><td>Оживление фото, $0.157 за секунду видео</td><td class="mono">около $50</td></tr>
-      <tr><td>ElevenLabs</td><td>Голос Асира и музыка с коммерческой лицензией, тариф Starter</td><td class="mono">$6</td></tr>
-      <tr><td>HeyGen</td><td>Лицо Асира: двойник $2.13, видео около $0.10 за секунду</td><td class="mono">около $15</td></tr>
-      <tr><td>Upload-Post или Zernio</td><td>Публикация и статистика через официальный API</td><td class="mono">около $20</td></tr>
-      <tr><td>Claude Code, оплата через Claude API</td><td>Агент со скиллами, который пишет сценарий и собирает ролик. Сам Claude Code бесплатный, платим за модель по факту</td><td class="mono">около $10-30</td></tr>
-      <tr><td>Сервер</td><td>Запуск по расписанию, около €6 в месяц</td><td class="mono">около $7</td></tr>
-      <tr><td><b>Итого</b></td><td></td><td class="mono"><b>около $165, потолок $200</b></td></tr>
+      <tr><td>HikerAPI</td><td>Данные чужих Reels, предоплата без подписки, $1 за 1 000 запросов</td><td class="mono">около $3</td></tr>
+      <tr><td>Google AI Studio, Gemini</td><td>Разбор видео со звуком: Flash-Lite на все, Hydrogen на 10-15 главных, проверяющий</td><td class="mono">около $5</td></tr>
+      <tr><td>fal, MiniMax H3 и Kling 4.0</td><td>Оживление фото: H3 $0.08 за секунду, Kling только для сравнения</td><td class="mono">около $15-25</td></tr>
+      <tr><td>Claude API</td><td>Агент Claude Code со скиллами: сценарий и сборка ролика</td><td class="mono">около $11</td></tr>
+      <tr><td>ElevenLabs</td><td>Голос Асира, тариф Starter, первый месяц $1</td><td class="mono">$1</td></tr>
+      <tr><td>HeyGen</td><td>Липсинк настоящего видео Асира, $1.74 за минуту</td><td class="mono">около $3</td></tr>
+      <tr><td>Pixabay Music</td><td>Музыка с коммерческой лицензией</td><td class="mono">$0</td></tr>
+      <tr><td>Zernio или Upload-Post</td><td>Публикация и статистика через официальный API, бесплатный тариф</td><td class="mono">$0</td></tr>
+      <tr><td>Сервер Hetzner</td><td>Запуск по расписанию</td><td class="mono">около $7</td></tr>
+      <tr><td><b>Итого</b></td><td></td><td class="mono"><b>около $50, потолок $100</b></td></tr>
     </tbody>
   </table></div>
-  <p class="note">Лучше завести аккаунты на вас и прислать мне ключи: после теста всё остаётся у вас. Цены на 2 декабря 2026.</p>
+  <p class="note">Лучше завести аккаунты на вас и прислать мне ключи: после теста всё остаётся у вас. Цены на 2 декабря 2026. По каждому сервису я сравнил дешёвые замены, выбраны те, где качество не теряется. Почти каждую проверяю в первый день на бесплатных лимитах. Музыку ElevenLabs не беру: на тарифах до Scale она разрешена только физлицам.</p>
 </div></section>
 
 <section id="rules" class="band"><div class="wrap">
@@ -717,7 +718,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   <div class="card"><ul class="li">
     <li><b>Тестовый аккаунт Instagram.</b> Профессиональный, с заполненным профилем и двухфакторной защитой. Владелец сам входит через окно Instagram, пароль мне не нужен</li>
     <li><b>Записи Асира.</b> Видео 2-3 минуты в камеру при хорошем свете и 10-30 минут чистого голоса без музыки. На каком языке он говорит в роликах</li>
-    <li><b>Согласие Асира.</b> Письменное, на клон лица и голоса только для теста и только в тестовом аккаунте, шаблон пришлю. И короткое видео-согласие по ссылке HeyGen, ссылка живёт 24 часа</li>
+    <li><b>Согласие Асира.</b> Письменное, на клон лица и голоса только для теста и только в тестовом аккаунте, шаблон пришлю. Если у Асира нет записей, где он говорит в камеру, понадобится двойник HeyGen и короткое видео-согласие по их ссылке, она живёт 24 часа</li>
     <li><b>Фото и видео отеля.</b> Номера, бассейн, вид, океан, еда, лучше вертикальные, с правом использовать</li>
     <li><b>Ваш вкус.</b> 3-5 роликов, которые нравятся, и 2-3, которые для вас трешак. По ним настрою проверку качества</li>
     <li><b>Сервисы и сервер.</b> Аккаунты на вас с ключами, или я заведу и пришлю чеки</li>
@@ -737,7 +738,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
     <div class="card"><h4>Как не получить бан</h4><ul class="li">
       <li>Публикация только через официальный API, без неофициальных библиотек и эмуляции телефона</li>
       <li>Пароль не передаётся, доступ владелец отзывает в настройках Instagram</li>
-      <li>Чужие ролики собирает Apify по публичным данным, тестовый аккаунт в этом не участвует</li>
+      <li>Чужие ролики собирает HikerAPI по публичным данным, тестовый аккаунт в этом не участвует</li>
       <li>1-2 ролика в день в разное время, без автоподписок, автолайков и комментариев</li>
       <li>Только свои кадры и своя музыка, метка AI на роликах с генерацией</li>
       <li>3-5 хэштегов по теме, подписи не повторяются</li>
@@ -760,7 +761,10 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   <ul class="li">
     <li><a href="https://developers.facebook.com/docs/instagram-platform/content-publishing" target="_blank" rel="noopener">Instagram Platform: публикация через API</a></li>
     <li><a href="https://developers.facebook.com/documentation/instagram-platform/changelog" target="_blank" rel="noopener">Instagram Platform: изменения 2026</a></li>
-    <li><a href="https://apify.com/apify/instagram-reel-scraper/input-schema" target="_blank" rel="noopener">Apify Instagram Reel Scraper</a></li>
+    <li><a href="https://hikerapi.com/pricing" target="_blank" rel="noopener">HikerAPI, цены</a></li>
+    <li><a href="https://fal.ai/minimax-h3-max" target="_blank" rel="noopener">MiniMax H3 Max на fal</a></li>
+    <li><a href="https://elevenlabs.io/music-terms" target="_blank" rel="noopener">ElevenLabs, условия музыки</a></li>
+    <li><a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">Pixabay, лицензия</a></li>
     <li><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames, движок видео из HTML</a></li>
     <li><a href="https://github.com/nexu-io/openmotion" target="_blank" rel="noopener">OpenMotion</a></li>
     <li><a href="https://github.com/JuneYaooo/rea-video" target="_blank" rel="noopener">rea-video, разбор ролика по таймкодам</a></li>
